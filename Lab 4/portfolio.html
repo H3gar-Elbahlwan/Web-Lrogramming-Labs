@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Projects Grid</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1f2937;
+            padding: 24px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        .project-card h2 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: #1d4ed8;
+        }
+        .project-card p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+
+        /* Tablet: 2 columns */
+        @media (min-width: 640px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop: 3 columns */
+        @media (min-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Projects</h1>
+
+    <section class="projects-grid">
+        <article class="project-card">
+            <h2>Project 1</h2>
+            <p>Responsive web layout built with modern CSS Grid and clean spacing.</p>
+        </article>
+        <article class="project-card">
+            <h2>Project 2</h2>
+            <p>Interactive UI card component adapting smoothly across screen sizes.</p>
+        </article>
+        <article class="project-card">
+            <h2>Project 3</h2>
+            <p>Semantic HTML structure paired with accessible typography and contrast.</p>
+        </article>
+        <article class="project-card">
+            <h2>Project 4</h2>
+            <p>Mobile-first design approach scaling cleanly up to desktop viewports.</p>
+        </article>
+        <article class="project-card">
+            <h2>Project 5</h2>
+            <p>Component-based styling with reusable layout rules and consistent gaps.</p>
+        </article>
+        <article class="project-card">
+            <h2>Project 6</h2>
+            <p>Lightweight front-end page ready for GitHub and Live Server testing.</p>
+        </article>
+    </section>
+
+</body>
+</html>
