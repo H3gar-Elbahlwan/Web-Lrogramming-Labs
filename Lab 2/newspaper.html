@@ -6,54 +6,80 @@
     <style>
         body {
             background-color: cyan;
-            font-family: serif;
-            margin: 30px;
+            font-family: "Times New Roman", serif;
+            margin: 20px 40px;
+            color: #000000;
         }
         h1 {
             color: blue;
             text-align: center;
+            font-size: 36px;
+            margin-bottom: 10px;
         }
-        h3 {
+        hr {
+            border: none;
+            border-top: 1px solid #669999;
+            margin: 15px 0;
+        }
+        .tagline {
             text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin: 15px 0 25px 0;
         }
-        .msg-silver {
-            color: hsl(0, 0%, 70%);
+        .section-title {
+            font-weight: bold;
+            margin-top: 18px;
+            margin-bottom: 4px;
+            text-decoration: underline;
         }
-        .msg-fuchsia {
+        p {
+            margin: 4px 0;
+            line-height: 1.4;
+        }
+        .silver-msg {
+            color: hsl(0, 0%, 75%);
+        }
+        .fuchsia-msg {
             color: #ff00ff;
         }
-        .msg-orange {
-            color: rgb(255, 140, 0);
+        .orange-msg {
+            color: rgb(255, 165, 0);
+        }
+        .rates {
+            font-family: "Courier New", monospace;
+            white-space: pre-line;
+            margin-top: 5px;
         }
     </style>
 </head>
 <body>
 
     <h1>The Parkville Times&reg;</h1>
-    <h3>Late-Breaking, Investigative, Sensationalist</h3>
+    <hr>
 
-    <p><strong>MAIN OFFICE:</strong><br>
-    111 Main<br>
-    Parkville, MO 64152</p>
+    <div class="tagline">Late-Breaking, Investigative, Sensationalist</div>
 
-    <p>Enjoy a wide variety of news stories, comic strips, and advertisements, in these vibrant colors:</p>
-    
+    <div class="section-title">MAIN OFFICE:</div>
+    <p>111 Main</p>
+    <p>Parkville, MO 64152</p>
+
+    <p style="margin-top: 15px;">Enjoy a wide variety of news stories, comic strips, and advertisements, in these vibrant colors:</p>
     <p>
-        <span class="msg-silver">Fabulous fun-scale strips</span>
-        <span class="msg-fuchsia">Magnificent local comic strips</span>
-        <span class="msg-orange">Astonishing local comic strips</span>
+        <span class="silver-msg">Silver for news stories.</span>
+        <span class="fuchsia-msg">Fuchsia for comic strips.</span>
+        <span class="orange-msg">Bright orange for advertisements.</span>
     </p>
 
-    <p><strong>Subscription Information:</strong><br>
-    Call (816) 741-2000<br>
-    Hours: Mon-Sat 8-5</p>
+    <div class="section-title">Subscription Information:</div>
+    <p>Call: (816) 741-2000</p>
+    <p>Hours: Mon-Sat 8-5</p>
 
-    <h3>Rates</h3>
-    <p>
-        Every Day............................$2.00<br>
-        Sunday Only........................$3.00<br>
-        Web Only..............................$2.50
-    </p>
+    <div class="section-title">Rates:</div>
+    <div class="rates">Every Day................$2.00
+Sunday Only..............$3.00
+Web Only.................$2.50</div>
 
 </body>
 </html>
+
