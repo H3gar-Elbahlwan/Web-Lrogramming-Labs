@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #111827;
+            padding: 20px;
+        }
+        .form-container {
+            background-color: #ffffff;
+            padding: 28px 24px;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            margin: 0 0 20px 0;
+            font-size: 22px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        input:focus {
+            border-color: #2563eb;
+        }
+        input.invalid {
+            border-color: #dc2626;
+        }
+        input.valid {
+            border-color: #16a34a;
+        }
+        .error-msg {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 5px;
+            min-height: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2563eb;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .success-banner {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>Registration Form</h1>
+
+        <form id="signup-form" novalidate>
+            <div class="form-group">
+                <label for="username">Full Name</label>
+                <input type="text" id="username" name="username" placeholder="Enter your name">
+                <div class="error-msg" id="name-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="example@domain.com">
+                <div class="error-msg" id="email-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters">
+                <div class="error-msg" id="password-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter password">
+                <div class="error-msg" id="confirm-error"></div>
+            </div>
+
+            <button type="submit">Submit</button>
+            <div class="success-banner" id="success-banner">Form submitted successfully!</div>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById("signup-form");
+        const usernameInput = document.getElementById("username");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmInput = document.getElementById("confirm-password");
+
+        const nameError = document.getElementById("name-error");
+        const emailError = document.getElementById("email-error");
+        const passwordError = document.getElementById("password-error");
+        const confirmError = document.getElementById("confirm-error");
+        const successBanner = document.getElementById("success-banner");
+
+        function setFieldState(input, errorEl, message) {
+            if (message) {
+                errorEl.textContent = message;
+                input.classList.remove("valid");
+                input.classList.add("invalid");
+                return false;
+            } else {
+                errorEl.textContent = "";
+                input.classList.remove("invalid");
+                input.classList.add("valid");
+                return true;
+            }
+        }
+
+        function validateForm() {
+            const nameVal = usernameInput.value.trim();
+            const emailVal = emailInput.value.trim();
+            const passVal = passwordInput.value;
+            const confirmVal = confirmInput.value;
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const isNameValid = setFieldState(
+                usernameInput,
+                nameError,
+                nameVal.length < 3 ? "Name must be at least 3 characters." : ""
+            );
+
+            const isEmailValid = setFieldState(
+                emailInput,
+                emailError,
+                !emailPattern.test(emailVal) ? "Please enter a valid email address." : ""
+            );
+
+            const isPasswordValid = setFieldState(
+                passwordInput,
+                passwordError,
+                passVal.length < 6 ? "Password must be at least 6 characters." : ""
+            );
+
+            const isConfirmValid = setFieldState(
+                confirmInput,
+                confirmError,
+                confirmVal === "" || confirmVal !== passVal ? "Passwords do not match." : ""
+            );
+
+            return isNameValid && isEmailValid && isPasswordValid && isConfirmValid;
+        }
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            successBanner.style.display = "none";
+
+            if (validateForm()) {
+                successBanner.style.display = "block";
+                form.reset();
+                [usernameInput, emailInput, passwordInput, confirmInput].forEach((el) => {
+                    el.classList.remove("valid", "invalid");
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
